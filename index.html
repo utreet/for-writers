@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2f0">
+  <title>Novel Atelier — 나만의 창작 작업실</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Novel Atelier 홈">
+        <span class="brand-mark">✿</span>
+        <span><b>Novel Atelier</b><small>YOUR STORY, YOUR WORLD</small></span>
+      </a>
+      <div class="workspace-label">MY WORKSPACE</div>
+      <button class="nav-item active" data-view="home"><span>⌂</span> 대시보드</button>
+      <div class="nav-section">작품 관리</div>
+      <button class="nav-item" data-view="works"><span>▤</span> 내 작품</button>
+      <div class="nav-section">창작 도구</div>
+      <button class="nav-item" data-view="characters"><span>♙</span> 캐릭터</button>
+      <button class="nav-item" data-view="world"><span>⌘</span> 세계관 & 설정</button>
+      <button class="nav-item" data-view="plot"><span>⌁</span> 스토리 & 플롯</button>
+      <button class="nav-item" data-view="episodes"><span>✎</span> 회차 관리</button>
+      <button class="nav-item" data-view="ideas"><span>✧</span> 아이디어 보관함</button>
+      <button class="nav-item" data-view="clues"><span>◇</span> 복선 & 떡밥</button>
+      <button class="nav-item" data-view="relations"><span>♡</span> 인물 관계</button>
+      <button class="nav-item" data-view="resources"><span>▧</span> 자료 보관함</button>
+      <div class="nav-section">확장 도구</div>
+      <button class="nav-item" data-view="writer"><span>✎</span> 전문 집필실</button>
+      <button class="nav-item" data-view="snippets"><span>❝</span> 문장 & 대사</button>
+      <button class="nav-item" data-view="places"><span>⌖</span> 지도 & 장소</button>
+      <button class="nav-item" data-view="nations"><span>♜</span> 국가 & 종족</button>
+      <button class="nav-item" data-view="powers"><span>✧</span> 마법 & 능력</button>
+      <button class="nav-item" data-view="timeline"><span>⌁</span> 세계관 연표</button>
+      <button class="nav-item" data-view="moodboard"><span>▧</span> 이미지 & 무드보드</button>
+      <button class="nav-item" data-view="calendar"><span>▦</span> 집필 달력</button>
+      <button class="nav-item" data-view="stats"><span>▥</span> 집필 통계</button>
+      <button class="nav-item" data-view="favorites"><span>☆</span> 즐겨찾기</button>
+      <button class="nav-item" data-view="trash"><span>♲</span> 휴지통</button>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span>✿ 오늘의 한마디</span><p>완벽한 첫 문장보다,<br>계속 써 내려가는 이야기가 중요해요.</p></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> 백업 & 설정</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="메뉴">☰</button>
+        <div class="crumb" id="breadcrumb">나의 작업실 <span>/</span> 대시보드</div>
+        <div class="top-actions">
+          <span id="syncStatus" class="sync-status">로그인 필요</span>
+          <button class="btn ghost auth-button" id="authButton" type="button">로그인</button>
+          <label class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="작업실 전체 검색..." autocomplete="off"></label>
+          <button class="icon-btn" id="exportQuick" title="백업 내보내기">⇩</button>
+        </div>
+      </header>
+      <section class="content" id="content"></section>
+      <footer>MADE FOR YOUR IMAGINATION <span>✿</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="editor">
+    <form method="dialog" id="editorForm">
+      <div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">NEW ENTRY</span><h2 id="modalTitle">새 항목</h2></div><button class="close-btn" value="cancel" aria-label="닫기">×</button></div>
+      <div id="formFields" class="form-fields"></div>
+      <div class="modal-actions"><button class="btn ghost" value="cancel">취소</button><button class="btn primary" id="saveEntry" value="default">저장하기</button></div>
+    </form>
+  </dialog>
+  <dialog id="authDialog">
+    <form id="authForm">
+      <div class="modal-head"><div><span class="eyebrow">CLOUD WORKSPACE</span><h2 id="authTitle">작업실 로그인</h2></div><button class="close-btn" type="button" id="closeAuth" aria-label="닫기">×</button></div>
+      <p class="auth-help">로그인하면 여러 기기에서 같은 작업실을 사용할 수 있어요.</p>
+      <div class="field"><label for="authEmail">이메일</label><input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com"></div>
+      <div class="field"><label for="authPassword">비밀번호</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="6자 이상"></div>
+      <p id="authError" class="auth-error" aria-live="polite"></p>
+      <div class="modal-actions"><button class="btn ghost" type="button" id="toggleAuthMode">회원가입으로 전환</button><button class="btn primary" type="submit" id="authSubmit">로그인</button></div>
+    </form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
